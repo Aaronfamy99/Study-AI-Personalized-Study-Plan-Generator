@@ -1,0 +1,241 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Study Plan</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2> StudyAI</h2>
+            </div>
+            
+            <!-- Gamification Card -->
+            <div class="xp-card">
+                <div class="xp-header">
+                    <span id="userTitle">Novice Scholar</span>
+                    <span class="level-badge">Lvl <span id="userLevel">1</span></span>
+                </div>
+                <div class="xp-bar-container">
+                    <div class="xp-fill" id="xpFill" style="width: 0%"></div>
+                </div>
+                <div class="xp-text"><span id="userXp">0</span> XP</div>
+            </div>
+
+            <div class="stats-row">
+                <div class="mini-stat">
+                    <span class="label">Streak</span>
+                    <span class="value" id="streakValue">0 </span>
+                </div>
+                <div class="mini-stat">
+                    <span class="label">Score</span>
+                    <span class="value" id="scoreValue">0%</span>
+                </div>
+            </div>
+
+            <nav>
+                <button class="nav-btn active" onclick="showSection('dashboard')"> Dashboard</button>
+                <button class="nav-btn" onclick="showSection('subjects')"> Subjects</button>
+                <button class="nav-btn" onclick="showSection('settings')"> Settings</button>
+            </nav>
+
+            <div class="ai-coach">
+                <h3> AI Coach</h3>
+                <p id="aiSummary">Loading insights...</p>
+                <button onclick="fetchAIExplanation()" class="ai-btn">Get Full Analysis</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard View -->
+            <section id="dashboard" class="view-section active">
+                <header class="dash-header">
+                    <div>
+                        <h1>Today's Focus</h1>
+                        <p id="dateDisplay">Loading date...</p>
+                    </div>
+                    <button class="life-happens-btn" onclick="triggerLifeHappens()"> Life Happens</button>
+                </header>
+
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="dailyProgress" style="width: 0%"></div>
+                    </div>
+                    <span id="progressText">0% Complete</span>
+                </div>
+
+                <div class="ai-lab">
+                    <div class="ai-lab-header">
+                        <h2>AI Lab</h2>
+                        <p>Superpowers powered by Gemini</p>
+                    </div>
+                    <div class="ai-lab-grid">
+                        <button class="ai-lab-card" onclick="openAiLab('flashcards')">
+                            <span class="ai-pill">New</span>
+                            <h3>Flashcards</h3>
+                            <p>Generate quick cards for any topic.</p>
+                        </button>
+                        <button class="ai-lab-card" onclick="openAiLab('sprint')">
+                            <h3>Sprint Plan</h3>
+                            <p>Get a timed micro-plan for your goal.</p>
+                        </button>
+                        <button class="ai-lab-card" onclick="openAiLab('hint')">
+                            <h3>Hint Builder</h3>
+                            <p>Ask for a minimal hint without spoilers.</p>
+                        </button>
+                        <button class="ai-lab-card" onclick="openAiLab('gaps')">
+                            <h3>Gap Scan</h3>
+                            <p>Find weakest topics and actions.</p>
+                        </button>
+                        <button class="ai-lab-card" onclick="openAiLab('cram')">
+                            <h3>Cram Sheet</h3>
+                            <p>Get a mini cheat-sheet instantly.</p>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="tasksContainer" class="tasks-grid">
+                    <!-- Tasks injected here -->
+                </div>
+            </section>
+
+            <!-- Subjects View -->
+            <section id="subjects" class="view-section">
+                <header>
+                    <h1>Manage Subjects</h1>
+                </header>
+                
+                <div class="subjects-layout">
+                    <!-- Add Subject Form -->
+                    <form id="subjectForm" class="card-form subject-form">
+                        <h3>Add New Subject</h3>
+                        <div class="input-group">
+                            <label>Subject Name</label>
+                            <input type="text" id="subName" required placeholder="e.g. Physics">
+                        </div>
+                        <div class="input-group">
+                            <label>Exam Date</label>
+                            <input type="date" id="subDate" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label>Difficulty</label>
+                                <select id="subDiff">
+                                    <option value="Easy">Easy</option>
+                                    <option value="Medium" selected>Medium</option>
+                                    <option value="Hard">Hard</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Priority</label>
+                                <select id="subPrio">
+                                    <option value="Low">Low</option>
+                                    <option value="Medium" selected>Medium</option>
+                                    <option value="High">High</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="primary-btn">Add Subject</button>
+                    </form>
+
+                    <!-- Subjects Grid -->
+                    <div id="subjectsList" class="subjects-grid">
+                        <!-- List of subjects -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings View -->
+            <section id="settings" class="view-section">
+                <header>
+                    <h1>Settings</h1>
+                </header>
+                <div class="card-form">
+                    <div class="input-group">
+                        <label>Daily Study Limit (Hours)</label>
+                        <input type="number" id="dailyLimit" min="0.5" step="0.5">
+                    </div>
+                    <button onclick="updateSettings()" class="primary-btn">Save Settings</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Focus Timer Modal -->
+    <div id="focusModal" class="modal full-screen-modal">
+        <div class="modal-content focus-content">
+            <h2 id="focusSubject">Physics</h2>
+            <div class="timer-display" id="timerDisplay">25:00</div>
+            <div class="focus-controls">
+                <button id="startTimerBtn" class="timer-btn start" onclick="startTimer()"> Start Focus</button>
+                <button id="pauseTimerBtn" class="timer-btn pause" onclick="pauseTimer()" style="display:none;"> Pause</button>
+                <button class="timer-btn stop" onclick="stopTimer()"> Finish Task</button>
+            </div>
+            
+            <!-- New AI Tools in Focus Mode -->
+            <div class="ai-tools-row">
+                <button class="ai-tool-btn" onclick="openAIExplain()"> Explain Concept</button>
+                <button class="ai-tool-btn" onclick="openAIMnemonic()"> Create Mnemonic</button>
+            </div>
+
+            <button class="close-focus" onclick="closeFocusModal()">Minimize</button>
+        </div>
+    </div>
+
+    <!-- Quiz Modal -->
+    <div id="quizModal" class="modal">
+        <div class="modal-content quiz-content">
+            <span class="close-modal" onclick="closeQuizModal()">&times;</span>
+            <h2> Quick Quiz: <span id="quizSubjectTitle"></span></h2>
+            <div id="quizBody">
+                <p>Generating questions with AI...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Analysis Modal -->
+    <div id="aiModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('aiModal')">&times;</span>
+            <h2> AI Coach Analysis</h2>
+            <div id="aiContent">
+                <p>Analyzing your schedule...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Tool Result Modal -->
+    <div id="aiToolModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('aiToolModal')">&times;</span>
+            <h2 id="aiToolTitle">AI Result</h2>
+            <div id="aiToolContent">
+                <input type="text" id="aiTopicInput" placeholder="Enter topic (e.g. Photosynthesis)" class="ai-input">
+                <button onclick="runAITool()" class="primary-btn" style="margin-top:10px">Generate</button>
+                <div id="aiToolOutput" class="ai-output-box"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Lab Modal -->
+    <div id="aiLabModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('aiLabModal')">&times;</span>
+            <h2 id="aiLabTitle">AI Lab</h2>
+            <div class="ai-lab-body">
+                <div id="aiLabForm"></div>
+                <div id="aiLabOutput" class="ai-output-box" style="margin-top:15px"></div>
+            </div>
+            <button id="aiLabRunBtn" class="primary-btn" style="margin-top:15px" onclick="runAiLab()">Run</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
